@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sabía que dirías que sí 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff758f, #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            overflow: hidden; /* IMPORTANTE para los corazones */
+        }
+
+        .box {
+            background: rgb(255, 255, 255);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 2; /* para que quede encima de los corazones */
+        }
+
+        img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            color: black;
+            line-height: 1.4;
+        }
+
+        /* 💖 CORAZONES FLOTANTES */
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 20px;
+            animation: subir 6s linear forwards;
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <!-- 📸 FOTO QUE SALE AL DECIR "SÍ" -->
+    <img src="img/amor.jpeg" alt="Nuestro amor">
+
+    <h1>💖Sabia que dirias que si mi amorcito 💖</h1>
+
+    <p>
+        Gracias por hacerme tan feliz 🥰  
+        Prometo cuidarte, apoyarte  
+        y amarte hoy y siempre 🌹✨
+    </p>
+</div>
+
+<script>
+    function crearCorazon() {
+        const corazon = document.createElement("div");
+        corazon.className = "heart";
+        corazon.innerHTML = "💖";
+
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (Math.random() * 20 + 15) + "px";
+        corazon.style.animationDuration = (Math.random() * 2 + 4) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 6000);
+    }
+
+    // 💘 Genera corazones constantemente
+    setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
